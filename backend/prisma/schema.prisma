@@ -1,0 +1,98 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum StatutEquipement {
+  ok
+  warn
+  down
+}
+
+enum SeverityIncident {
+  critical
+  warning
+}
+
+enum StatutIncident {
+  open
+  resolved
+}
+
+enum ActivityType {
+  ok
+  warn
+  down
+  info
+}
+
+model Admin {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  nom       String
+  prenom    String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Personnel {
+  id        Int          @id @default(autoincrement())
+  nom       String
+  dept      String
+  initials  String
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  equipements Equipement[]
+}
+
+model Equipement {
+  id          Int              @id @default(autoincrement())
+  nom         String
+  type        String
+  icon        String
+  statut      StatutEquipement @default(ok)
+  ip          String
+  serie       String           @unique
+  dept        String
+  userLabel   String           @map("user_label")
+  personnelId Int?
+  personnel   Personnel?       @relation(fields: [personnelId], references: [id], onDelete: SetNull)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+  incidents   Incident[]
+
+  @@index([statut])
+  @@index([personnelId])
+}
+
+model Incident {
+  id        Int              @id @default(autoincrement())
+  titre     String
+  desc      String           @db.Text
+  equipId   Int
+  equipement Equipement      @relation(fields: [equipId], references: [id], onDelete: Cascade)
+  date      DateTime
+  severity  SeverityIncident
+  statut    StatutIncident   @default(open)
+  reporter  String
+  createdAt DateTime         @default(now())
+  updatedAt DateTime         @updatedAt
+
+  @@index([statut])
+  @@index([equipId])
+}
+
+model Activity {
+  id        Int          @id @default(autoincrement())
+  type      ActivityType
+  text      String       @db.Text
+  timeLabel String       @map("time_label")
+  createdAt DateTime     @default(now())
+
+  @@index([createdAt])
+}

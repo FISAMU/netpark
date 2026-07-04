@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NetPark — Gestion du Parc Informatique</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- AUTH SCREEN -->
+  <div class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="4" fill="currentColor"/>
+            <circle cx="6" cy="8" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="26" cy="8" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="6" cy="24" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="26" cy="24" r="2.5" fill="currentColor" opacity="0.6"/>
+            <line x1="16" y1="12" x2="8" y2="9.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <line x1="16" y1="12" x2="24" y2="9.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <line x1="16" y1="20" x2="8" y2="22.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <line x1="16" y1="20" x2="24" y2="22.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <h1>NetPark</h1>
+      </div>
+      <p class="auth-subtitle" id="authSubtitle">Connectez-vous pour accéder à la gestion du parc informatique.</p>
+
+      <div class="auth-tabs" id="authTabs">
+        <button class="auth-tab active" data-auth-tab="login" type="button">Connexion</button>
+        <button class="auth-tab" data-auth-tab="register" type="button" id="registerTab">Créer un compte</button>
+      </div>
+
+      <div class="auth-error" id="authError"></div>
+
+      <form class="auth-form active" id="loginForm">
+        <div class="form-group">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" placeholder="admin@netpark.local" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Mot de passe</label>
+          <input type="password" id="loginPassword" placeholder="••••••••" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit">Se connecter</button>
+      </form>
+
+      <form class="auth-form" id="registerForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="registerPrenom">Prénom</label>
+            <input type="text" id="registerPrenom" placeholder="Prénom" required />
+          </div>
+          <div class="form-group">
+            <label for="registerNom">Nom</label>
+            <input type="text" id="registerNom" placeholder="Nom" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="registerEmail">Email</label>
+          <input type="email" id="registerEmail" placeholder="admin@netpark.local" required />
+        </div>
+        <div class="form-group">
+          <label for="registerPassword">Mot de passe</label>
+          <input type="password" id="registerPassword" placeholder="Minimum 6 caractères" minlength="6" required />
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit">Créer le compte administrateur</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="app-root hidden" id="appRoot">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="4" fill="currentColor"/>
+            <circle cx="6" cy="8" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="26" cy="8" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="6" cy="24" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="26" cy="24" r="2.5" fill="currentColor" opacity="0.6"/>
+            <line x1="16" y1="12" x2="8" y2="9.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <line x1="16" y1="12" x2="24" y2="9.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <line x1="16" y1="20" x2="8" y2="22.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+            <line x1="16" y1="20" x2="24" y2="22.5" stroke="currentColor" stroke-width="1" opacity="0.4"/>
+          </svg>
+        </div>
+        <span class="logo-text">NetPark</span>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle" aria-label="Réduire le menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M15 18l-6-6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <span class="nav-label">Tableau de bord</span>
+        <span class="nav-badge">4</span>
+      </a>
+      <a href="#" class="nav-item" data-page="equipements">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="3" width="20" height="14" rx="2"/>
+          <path d="M8 21h8M12 17v4"/>
+        </svg>
+        <span class="nav-label">Équipements</span>
+      </a>
+      <a href="#" class="nav-item" data-page="personnel">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        <span class="nav-label">Personnel</span>
+      </a>
+      <a href="#" class="nav-item" data-page="incidents">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+        <span class="nav-label">Incidents</span>
+        <span class="nav-badge warn">2</span>
+      </a>
+      <a href="#" class="nav-item" data-page="rapports">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <span class="nav-label">Rapports</span>
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <a href="#" class="nav-item" data-page="parametres">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+        </svg>
+        <span class="nav-label">Paramètres</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="userAvatar">--</div>
+        <div class="user-info">
+          <div class="user-name" id="userName">Administrateur</div>
+          <div class="user-role">Administrateur</div>
+        </div>
+      </div>
+      <button class="logout-btn" id="logoutBtn" type="button">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-wrapper">
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+        <div class="page-breadcrumb" id="pageBreadcrumb">Tableau de bord</div>
+      </div>
+      <div class="topbar-right">
+        <div class="search-bar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="m21 21-4.35-4.35"/>
+          </svg>
+          <input type="text" id="searchInput" placeholder="Rechercher un équipement, un employé…" />
+        </div>
+        <button class="icon-btn notif-btn" id="notifBtn" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot"></span>
+        </button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Changer le thème">
+          <div class="theme-icon-sun">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="5"/>
+              <line x1="12" y1="1" x2="12" y2="3"/>
+              <line x1="12" y1="21" x2="12" y2="23"/>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+              <line x1="1" y1="12" x2="3" y2="12"/>
+              <line x1="21" y1="12" x2="23" y2="12"/>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+          </div>
+          <div class="theme-icon-moon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </div>
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGES CONTAINER -->
+    <main class="pages-container">
+
+      <!-- PAGE: DASHBOARD -->
+      <section class="page active" id="page-dashboard">
+        <canvas class="network-bg" id="networkCanvas"></canvas>
+
+        <div class="page-content">
+          <div class="page-hero">
+            <div class="hero-text">
+              <h1>Vue d'ensemble du parc</h1>
+              <p>Dernière mise à jour : <span class="mono">aujourd'hui à <span id="currentTime"></span></span></p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-ghost" id="exportBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                Exporter
+              </button>
+              <button class="btn btn-primary" id="addEquipBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Ajouter un équipement
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI CARDS -->
+          <div class="kpi-grid">
+            <div class="kpi-card" data-status="total">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <path d="M8 21h8M12 17v4"/>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-value" data-target="0">0</div>
+                <div class="kpi-label">Total équipements</div>
+              </div>
+              <div class="kpi-trend up">—</div>
+            </div>
+            <div class="kpi-card" data-status="ok">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-value" data-target="0">0</div>
+                <div class="kpi-label">Opérationnels</div>
+              </div>
+              <div class="kpi-trend up">0%</div>
+            </div>
+            <div class="kpi-card" data-status="warn">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                  <line x1="12" y1="9" x2="12" y2="13"/>
+                  <line x1="12" y1="17" x2="12.01" y2="17"/>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-value" data-target="0">0</div>
+                <div class="kpi-label">En avertissement</div>
+              </div>
+              <div class="kpi-trend warn">0%</div>
+            </div>
+            <div class="kpi-card" data-status="down">
+              <div class="kpi-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="15" y1="9" x2="9" y2="15"/>
+                  <line x1="9" y1="9" x2="15" y2="15"/>
+                </svg>
+              </div>
+              <div class="kpi-info">
+                <div class="kpi-value" data-target="0">0</div>
+                <div class="kpi-label">En panne</div>
+              </div>
+              <div class="kpi-trend down">critique</div>
+            </div>
+          </div>
+
+          <!-- MIDDLE ROW -->
+          <div class="mid-grid">
+            <!-- RECENT EQUIPMENT -->
+            <div class="card card-large">
+              <div class="card-header">
+                <h3>Équipements récents</h3>
+                <button class="btn-link" data-page-link="equipements">Voir tout →</button>
+              </div>
+              <div class="equip-table">
+                <div class="etable-head">
+                  <span>Équipement</span>
+                  <span>Assigné à</span>
+                  <span>Statut</span>
+                  <span>IP</span>
+                </div>
+                <div class="etable-body" id="equipTable">
+                  <!-- injected by JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- DONUT + INCIDENT -->
+            <div class="card-stack">
+              <div class="card">
+                <div class="card-header">
+                  <h3>Répartition des types</h3>
+                </div>
+                <div class="donut-wrap">
+                  <canvas id="donutChart" width="160" height="160"></canvas>
+                  <div class="donut-legend" id="donutLegend"></div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3>Incidents actifs</h3>
+                  <span class="badge-warn" id="openIncidentsBadge">0 ouverts</span>
+                </div>
+                <div class="incident-list" id="incidentList">
+                  <!-- injected by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ACTIVITY TIMELINE -->
+          <div class="card">
+            <div class="card-header">
+              <h3>Activité récente</h3>
+            </div>
+            <div class="activity-timeline" id="activityTimeline">
+              <!-- injected by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: ÉQUIPEMENTS -->
+      <section class="page" id="page-equipements">
+        <div class="page-content">
+          <div class="page-hero">
+            <div class="hero-text">
+              <h1>Équipements</h1>
+              <p>Gestion et suivi de tous les actifs informatiques</p>
+            </div>
+            <div class="hero-actions">
+              <div class="filter-tabs" id="filterTabs">
+                <button class="filter-tab active" data-filter="all">Tous <span id="filterAll">0</span></button>
+                <button class="filter-tab" data-filter="ok">Opérationnels <span id="filterOk">0</span></button>
+                <button class="filter-tab" data-filter="warn">Avertissement <span id="filterWarn">0</span></button>
+                <button class="filter-tab" data-filter="down">En panne <span id="filterDown">0</span></button>
+              </div>
+              <button class="btn btn-primary" id="addEquipBtn2">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Ajouter
+              </button>
+            </div>
+          </div>
+
+          <div class="equip-grid" id="equipGrid">
+            <!-- injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: PERSONNEL -->
+      <section class="page" id="page-personnel">
+        <div class="page-content">
+          <div class="page-hero">
+            <div class="hero-text">
+              <h1>Personnel</h1>
+              <p>Employés et leurs équipements assignés</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="addPersonBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Ajouter un employé
+              </button>
+            </div>
+          </div>
+          <div class="personnel-grid" id="personnelGrid">
+            <!-- injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: INCIDENTS -->
+      <section class="page" id="page-incidents">
+        <div class="page-content">
+          <div class="page-hero">
+            <div class="hero-text">
+              <h1>Incidents</h1>
+              <p>Suivi des pannes et problèmes signalés</p>
+            </div>
+            <div class="hero-actions">
+              <button class="btn btn-danger" id="addIncidentBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Déclarer un incident
+              </button>
+            </div>
+          </div>
+          <div class="incidents-container" id="incidentsContainer">
+            <!-- injected by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: RAPPORTS -->
+      <section class="page" id="page-rapports">
+        <div class="page-content">
+          <div class="page-hero">
+            <div class="hero-text">
+              <h1>Rapports</h1>
+              <p>Analyses et statistiques du parc</p>
+            </div>
+          </div>
+          <div class="reports-grid">
+             <div class="card report-card">
+               <div class="report-icon">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                   <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                 </svg>
+               </div>
+               <h3>Rapport mensuel</h3>
+               <p>Synthèse des équipements, pannes et affectations du mois en cours</p>
+               <button class="btn btn-primary generate-report-btn" data-report-type="monthly">Générer</button>
+             </div>
+             <div class="card report-card">
+               <div class="report-icon">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                   <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+                   <polyline points="13 2 13 9 20 9"/>
+                   <path d="M16 19h6"/>
+                   <path d="M19 16l3 3-3 3"/>
+                 </svg>
+               </div>
+               <h3>Rapport d'incidents</h3>
+               <p>Historique complet des pannes et temps de résolution</p>
+               <button class="btn btn-primary generate-report-btn" data-report-type="incidents">Générer</button>
+             </div>
+             <div class="card report-card">
+               <div class="report-icon">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                   <path d="M17 21v-2a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v2"/>
+                   <circle cx="12" cy="7" r="4"/>
+                   <circle cx="5" cy="21" r="2"/>
+                   <circle cx="19" cy="21" r="2"/>
+                 </svg>
+               </div>
+               <h3>Rapport d'affectation</h3>
+               <p>Cartographie des équipements par département et employé</p>
+               <button class="btn btn-primary generate-report-btn" data-report-type="assignments">Générer</button>
+             </div>
+             <div class="card report-card">
+               <div class="report-icon">
+                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                   <rect x="5" y="7" width="14" height="10" rx="2" ry="2"/>
+                   <line x1="12" y1="11" x2="12" y2="3"/>
+                   <line x1="8" y1="11" x2="16" y2="11"/>
+                 </svg>
+               </div>
+               <h3>Rapport d'état</h3>
+               <p>Vue de l'état général du parc avec indicateurs de performance</p>
+               <button class="btn btn-primary generate-report-btn" data-report-type="status">Générer</button>
+             </div>
+          </div>
+
+          <!-- Bar chart -->
+          <div class="card" style="margin-top: 1.5rem;">
+            <div class="card-header"><h3>Incidents par mois (2024)</h3></div>
+            <div class="bar-chart-wrap" id="barChartWrap">
+              <canvas id="barChart" width="800" height="200"></canvas>
+              <div class="bar-tooltip" id="barTooltip"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE: PARAMÈTRES -->
+      <section class="page" id="page-parametres">
+        <div class="page-content">
+          <div class="page-hero">
+            <div class="hero-text">
+              <h1>Paramètres</h1>
+              <p>Configuration de l'application</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="card">
+              <h3>Mon Profil</h3>
+              <form id="profileForm" class="form-grid">
+                <div class="form-group">
+                  <label>Prénom</label>
+                  <input type="text" id="profilePrenom" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label>Nom</label>
+                  <input type="text" id="profileNom" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label>Email</label>
+                  <input type="email" id="profileEmail" class="form-input">
+                </div>
+                <div class="form-group">
+                  <label>Nouveau Mot de passe (optionnel)</label>
+                  <input type="password" id="profilePassword" class="form-input" placeholder="Laisser vide pour ne pas changer">
+                </div>
+                <div class="form-group" style="grid-column: 1 / -1;">
+                  <button type="submit" class="btn btn-primary" style="width: 100%;">Enregistrer</button>
+                </div>
+              </form>
+            </div>
+            <div class="card">
+              <h3>Apparence</h3>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Thème</div>
+                  <div class="setting-desc">Sombre ou clair selon votre préférence</div>
+                </div>
+                <button class="toggle-switch active" id="themeSwitch"></button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Animations</div>
+                  <div class="setting-desc">Transitions et effets visuels</div>
+                </div>
+                <button class="toggle-switch active" id="animSwitch"></button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Notifications</h3>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Alertes de panne</div>
+                  <div class="setting-desc">Notification immédiate en cas de panne</div>
+                </div>
+                <button class="toggle-switch active"></button>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Rapport hebdomadaire</div>
+                  <div class="setting-desc">Synthèse automatique chaque lundi</div>
+                </div>
+                <button class="toggle-switch"></button>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Système</h3>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Version</div>
+                  <div class="setting-desc mono">NetPark v1.0.0 — Full Stack</div>
+                </div>
+              </div>
+              <div class="setting-row">
+                <div>
+                  <div class="setting-label">Base de données</div>
+                  <div class="setting-desc" id="dbStatusDesc">MySQL via NestJS + Prisma</div>
+                </div>
+                <span class="status-pill warn" id="dbStatusPill">Vérification…</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- MODAL: AJOUTER ÉQUIPEMENT -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+        <h3>Ajouter un équipement</h3>
+        <button class="modal-close" id="modalClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom de l'équipement</label>
+            <input type="text" id="equipNom" placeholder="ex: Laptop Dell XPS 15" />
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="equipType">
+              <optgroup label="── Informatique ──">
+                <option value="Laptop">Ordinateur portable</option>
+                <option value="Desktop">Ordinateur de bureau</option>
+                <option value="Tablette">Tablette</option>
+                <option value="Workstation">Station de travail</option>
+                <option value="MiniPC">Mini PC</option>
+                <option value="AllInOne">PC tout-en-un (AIO)</option>
+                <option value="ThinClient">Thin Client</option>
+              </optgroup>
+              <optgroup label="── Périphériques ──">
+                <option value="Imprimante">Imprimante</option>
+                <option value="Scanner">Scanner</option>
+                <option value="Photocopieur">Photocopieur / Multifonction</option>
+                <option value="Ecran">Écran / Moniteur</option>
+                <option value="Projecteur">Projecteur / Vidéoprojecteur</option>
+                <option value="Clavier">Clavier</option>
+                <option value="Souris">Souris</option>
+                <option value="Webcam">Webcam</option>
+                <option value="Microphone">Microphone</option>
+                <option value="HautParleur">Haut-parleur / Casque</option>
+                <option value="DisqueDur">Disque dur externe</option>
+                <option value="CleUSB">Clé USB</option>
+                <option value="Docking">Station d'accueil (Docking)</option>
+                <option value="HubUSB">Hub USB</option>
+                <option value="Onduleur">Onduleur (UPS)</option>
+              </optgroup>
+              <optgroup label="── Réseau ──">
+                <option value="Switch">Switch réseau</option>
+                <option value="Routeur">Routeur</option>
+                <option value="FireWall">Pare-feu (Firewall)</option>
+                <option value="BorneWifi">Borne Wi-Fi / Point d'accès</option>
+                <option value="Modem">Modem</option>
+                <option value="PatchPanel">Panneau de brassage (Patch Panel)</option>
+                <option value="VPN">Concentrateur VPN</option>
+                <option value="LoadBalancer">Répartiteur de charge</option>
+                <option value="NAS">Stockage réseau (NAS)</option>
+              </optgroup>
+              <optgroup label="── Serveurs & Infrastructure ──">
+                <option value="Serveur">Serveur physique</option>
+                <option value="ServeurVirtuel">Serveur virtuel (VM)</option>
+                <option value="ServeurCloud">Instance Cloud</option>
+                <option value="Baie">Baie de serveurs (Rack)</option>
+                <option value="SAN">Stockage SAN</option>
+                <option value="Autocommutateur">Autocommutateur (PABX / IPBX)</option>
+              </optgroup>
+              <optgroup label="── Téléphonie & Communication ──">
+                <option value="TelephoneIP">Téléphone IP</option>
+                <option value="TelephoneMobile">Téléphone mobile</option>
+                <option value="SmartPhone">Smartphone professionnel</option>
+                <option value="Visioconference">Système de visioconférence</option>
+                <option value="Radio">Radio / Talkie-walkie</option>
+              </optgroup>
+              <optgroup label="── Sécurité ──">
+                <option value="Camera">Caméra de surveillance (CCTV)</option>
+                <option value="DVR">Enregistreur vidéo (DVR / NVR)</option>
+                <option value="BadgeReader">Lecteur de badge / Contrôle d'accès</option>
+                <option value="Alarme">Centrale d'alarme</option>
+                <option value="Biometrie">Terminal biométrique</option>
+              </optgroup>
+              <optgroup label="── Autre ──">
+                <option value="Autre">Autre équipement</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Numéro de série</label>
+            <input type="text" id="equipSerie" class="mono-input" placeholder="SN-XXXX-XXXX" />
+          </div>
+          <div class="form-group">
+            <label>Adresse IP</label>
+            <input type="text" id="equipIp" class="mono-input" placeholder="192.168.1.XXX" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Département</label>
+            <input type="text" id="equipDept" placeholder="ex: Informatique" />
+          </div>
+          <div class="form-group">
+            <label>Assigné à</label>
+            <select id="equipPersonnel">
+              <option value="">— Non assigné —</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Libellé utilisateur</label>
+            <input type="text" id="equipUserLabel" placeholder="Nom ou emplacement" />
+          </div>
+          <div class="form-group">
+            <label>Statut initial</label>
+            <select id="equipStatut">
+              <option value="ok">Opérationnel</option>
+              <option value="warn">Avertissement</option>
+              <option value="down">En panne</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalCancel">Annuler</button>
+        <button class="btn btn-primary" id="saveEquipBtn">Enregistrer l'équipement</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: AJOUTER EMPLOYÉ -->
+  <div class="modal-overlay" id="modalPersonnelOverlay">
+    <div class="modal" id="modalPersonnel">
+      <div class="modal-header">
+        <h3>Ajouter un employé</h3>
+        <button class="modal-close" id="modalPersonnelClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="personnelNom">Nom complet</label>
+          <input type="text" id="personnelNom" placeholder="ex: Jean Dupont" required />
+        </div>
+        <div class="form-group">
+          <label for="personnelDept">Département</label>
+          <input type="text" id="personnelDept" placeholder="ex: Ressources Humaines" required />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalPersonnelCancel">Annuler</button>
+        <button class="btn btn-primary" id="savePersonnelBtn">Enregistrer l'employé</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: DÉCLARER UN INCIDENT -->
+  <div class="modal-overlay" id="modalIncidentOverlay">
+    <div class="modal" id="modalIncident">
+      <div class="modal-header">
+        <h3>Déclarer un incident</h3>
+        <button class="modal-close" id="modalIncidentClose">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="incidentTitre">Titre de l'incident</label>
+            <input type="text" id="incidentTitre" placeholder="ex: Écran bleu au démarrage" required />
+          </div>
+          <div class="form-group">
+            <label for="incidentSeverity">Gravité</label>
+            <select id="incidentSeverity">
+              <option value="warning">Moyenne (Avertissement)</option>
+              <option value="critical">Critique (Panne)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="incidentEquip">Équipement concerné</label>
+            <select id="incidentEquip" required>
+              <!-- Populated by JS -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="incidentReporter">Déclaré par</label>
+            <input type="text" id="incidentReporter" placeholder="ex: Admin / Nom de l'employé" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="incidentDesc">Description détaillée</label>
+          <textarea id="incidentDesc" rows="3" placeholder="Description de la panne..." required style="background:var(--bg-input);border:1px solid var(--border-card);border-radius:var(--radius-sm);color:var(--txt-primary);padding:9px 12px;outline:none;resize:vertical;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modalIncidentCancel">Annuler</button>
+        <button class="btn btn-primary" id="saveIncidentBtn">Enregistrer l'incident</button>
+      </div>
+    </div>
+  </div>
+
+  </div><!-- /app-root -->
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
